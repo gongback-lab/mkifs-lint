@@ -19,8 +19,13 @@ def render_text(buildfiles: list[Buildfile], show_layout: bool = True, max_layou
     for buildfile in buildfiles:
         counts = stats(buildfile)
         lines.append(f"mkifs-lint {VERSION}  {buildfile.path}")
+        def plural(value: int, word: str) -> str:
+            return f"{value} {word}" if value == 1 else f"{value} {word}s"
+
         lines.append(
-            "  entries : {entries} ({files} files, {links} links, {dirs} dirs, {inline} inline)".format(**counts)
+            f"  entries : {counts['entries']} ({plural(counts['files'], 'file')}, "
+            f"{plural(counts['links'], 'link')}, {plural(counts['dirs'], 'dir')}, "
+            f"{counts['inline']} inline)"
         )
         file_errors = sum(1 for item in buildfile.diagnostics if item.severity is Severity.ERROR)
         file_warnings = sum(1 for item in buildfile.diagnostics if item.severity is Severity.WARNING)
