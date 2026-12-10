@@ -1,0 +1,7 @@
+# A buildfile that mkifs would accept, with one warning: a link whose target
+# no entry places in the image.
+[+script] .script = {
+    display_msg "ready"
+}
+
+[type=link] /bin/ls=/proc/boot/ls

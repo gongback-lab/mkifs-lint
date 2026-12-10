@@ -1,0 +1,18 @@
+# A buildfile with the mistakes mkifs-lint is meant to catch.
+#
+#   python3 -m mkifs_lint examples/broken.build
+
+[search=.:${QNX_TARGET}/x86_64/lib:${QNX_TARGET}/x86_64/lib/dll]
+
+[+script] .script = {
+    display_msg "starting"
+}
+
+[uid=0] [gid=0] /proc/boot/app
+[perms = 0755] /proc/boot/tool
+[type=symlink] /bin/sh=/proc/boot/ksh
+[perms=999] /proc/boot/extra
+[type=link] /bin/ksh
+[type=link] /bin/cat=/proc/boot/cat
+/proc/boot/app
+[owner=root] /proc/boot/mystery
