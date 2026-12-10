@@ -35,22 +35,18 @@ CAP_CLEAN = "The same check on a real QEMU x86_64 image: no findings, and the la
 CAP_STRICT = "Warnings can fail CI too: --strict exits 3."
 CAP_TESTS = "37 unit tests: parser, every diagnostic code, exit codes. Run live."
 STEPS = [
-    ("python3 --version", 2.0, CAP_OPEN),
-    ("uname -srm", 2.0, None),
-    ("git clone --depth 1 https://github.com/gongback-lab/mkifs-lint.git", 1.4, None),
-    ("cd mkifs-lint", 1.2, None),
-    ("ls", 1.6, None),
-    ("wc -l mkifs_lint/*.py", 3.0, None),
-    ("python3 -m mkifs_lint --version", 2.0, None),
-    ("clear", 0.8, None),
-    ("cat -n examples/broken.build", 4.0, CAP_BROKEN),
-    ("python3 -m mkifs_lint examples/broken.build; echo \"exit code: $?\"", 5.0, None),
-    ("clear", 0.8, None),
-    ("python3 -m mkifs_lint images/qemu-x86_64.build", 5.0, CAP_CLEAN),
-    ("clear", 0.8, None),
+    ("python3 --version", 1.8, CAP_OPEN),
+    ("uname -srm", 1.8, None),
+    ("git clone --depth 1 https://github.com/gongback-lab/mkifs-lint.git", 1.2, None),
+    ("cd mkifs-lint", 1.0, None),
+    ("ls", 1.4, None),
+    ("wc -l mkifs_lint/*.py", 2.6, None),
+    ("python3 -m mkifs_lint --version", 1.8, None),
+    ("cat -n examples/broken.build", 3.6, CAP_BROKEN),
+    ("python3 -m mkifs_lint examples/broken.build; echo \"exit code: $?\"", 4.6, None),
+    ("python3 -m mkifs_lint images/qemu-x86_64.build", 4.6, CAP_CLEAN),
     ("python3 -m mkifs_lint tests/fixtures/warning-only.build --strict", 3.0, CAP_STRICT),
-    ("echo \"exit code: $?\"", 2.5, None),
-    ("clear", 0.8, None),
+    ("echo \"exit code: $?\"", 2.2, None),
     ("python3 -m unittest discover -s tests -v", 5.0, CAP_TESTS),
 ]
 

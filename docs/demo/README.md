@@ -1,6 +1,6 @@
 # How the demo video was made
 
-`docs/mkifs-lint-demo.mp4` (1:43) is a screen recording, not a slide deck. It was made from three
+`docs/mkifs-lint-demo.mp4` (1:31) is a screen recording, not a slide deck. It was made from three
 pieces, all in this folder:
 
 | file | what it does |
