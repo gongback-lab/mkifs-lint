@@ -4,6 +4,8 @@ A static checker for QNX `mkifs` buildfiles (`.build`), for developers who build
 
 Submitted to the [QNX Global Hackathon](https://qnx.devpost.com/) in the **Developer Tooling & Host Tools** category.
 
+Demo (1:43, recorded live in a terminal): https://youtu.be/Wjv2LR-tqys
+
 ```console
 $ python3 -m mkifs_lint images/qemu-x86_64.build
 mkifs-lint 0.1.0  images/qemu-x86_64.build
